@@ -142,9 +142,12 @@ input[type=range]{accent-color:#3C3C5C;width:100%}
 <div id="t-a" class="mt-6 hidden space-y-6">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kpi"></div>
 <div class="bg-white rounded-2xl p-5 border border-rose">
-<div class="flex justify-between items-center flex-wrap gap-3"><h3 class="text-xl font-bold">إدارة الأعضاء</h3>
-<form id="addf" class="flex gap-2 flex-wrap"><input id="nn" required placeholder="اسم العضو" class="border border-slate2/30 rounded-lg px-3 py-1.5 bg-ivory"><select id="nt" class="border border-slate2/30 rounded-lg px-3 py-1.5 bg-ivory"><option value="p">شريك</option><option value="f">مشجع</option></select><button class="bg-navy text-ivory rounded-lg px-4 py-1.5">إضافة عضو</button></form></div>
-<div class="overflow-x-auto mt-4"><table class="w-full text-sm text-right"><thead class="text-slate2"><tr><th class="py-2">الاسم</th><th>رقم العضوية</th><th>الفئة</th><th>الحالة</th><th>الانتهاء</th><th>إجراء</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<h3 class="text-xl font-bold">إدارة الأعضاء</h3>
+<div class="flex gap-2 mt-3 overflow-x-auto no-sb pb-1"><button type="button" class="mt chip act rounded-lg px-4 py-1 border border-slate2/30" data-l="p">أعضاء الأعمال / الشركاء (<span id="cp"></span>)</button><button type="button" class="mt chip rounded-lg px-4 py-1 border border-slate2/30" data-l="f">أعضاء الجمهور (<span id="cf"></span>)</button></div>
+<div id="lp" class="mt-4"><form id="frm-p" class="grid sm:grid-cols-4 gap-2"><input id="pnm" required placeholder="الاسم" class="w-full border border-slate2/30 rounded-lg px-3 py-2 bg-ivory"><input id="pph" required pattern="05[0-9]{8}" inputmode="tel" placeholder="رقم التواصل 05XXXXXXXX" class="w-full border border-slate2/30 rounded-lg px-3 py-2 bg-ivory"><select id="psub" class="w-full border border-slate2/30 rounded-lg px-3 py-2 bg-ivory"><option>شريك داعم</option><option>شريك ذهبي مؤسس</option><option>راعٍ للفعاليات</option><option>شريك مزايا</option></select><button class="bg-navy text-ivory rounded-lg px-4 py-2 font-bold">إضافة عضو أعمال جديد</button></form>
+<div class="overflow-x-auto mt-4"><table class="w-full text-sm text-right min-w-[560px]"><thead class="text-slate2"><tr><th class="py-2">الاسم</th><th>رقم التواصل</th><th>نوع الشراكة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tbp"></tbody></table></div></div>
+<div id="lf" class="mt-4 hidden"><form id="frm-f" class="grid sm:grid-cols-3 gap-2"><input id="fnm" required placeholder="الاسم" class="w-full border border-slate2/30 rounded-lg px-3 py-2 bg-ivory"><input id="fph" required pattern="05[0-9]{8}" inputmode="tel" placeholder="رقم التواصل 05XXXXXXXX" class="w-full border border-slate2/30 rounded-lg px-3 py-2 bg-ivory"><button class="bg-navy text-ivory rounded-lg px-4 py-2 font-bold">إضافة عضو جمهور جديد</button></form>
+<div class="overflow-x-auto mt-4"><table class="w-full text-sm text-right min-w-[600px]"><thead class="text-slate2"><tr><th class="py-2">الاسم</th><th>رقم التواصل</th><th>رقم العضوية</th><th>النقاط</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tbf"></tbody></table></div></div></div>
 <div class="bg-navy text-ivory rounded-2xl p-6"><h3 class="text-xl font-bold">محاكي العائد الاستثماري</h3>
 <div class="grid md:grid-cols-2 gap-8 mt-5"><div class="space-y-4" id="sliders"></div>
 <div><div class="text-rose text-sm">إجمالي العائد الاستثماري السنوي المتوقع</div><div class="text-4xl font-extrabold" id="rev"></div>
@@ -153,7 +156,7 @@ input[type=range]{accent-color:#3C3C5C;width:100%}
 
 <div id="t-c" class="mt-6 hidden grid md:grid-cols-2 gap-6">
 <div class="bg-white rounded-2xl p-5 border border-rose space-y-4">
-<h3 class="text-xl font-bold">كاشير مقهى «رواق السراة»</h3>
+<h3 class="text-xl font-bold">كاشير مقهى شريك</h3>
 <label class="block text-sm">العضو<select id="cm" class="w-full mt-1 border border-slate2/30 rounded-lg px-3 py-2 bg-ivory"></select></label>
 <label class="block text-sm">قيمة الفاتورة (ريال)<input id="bill" type="number" min="1" value="120" class="w-full mt-1 border border-slate2/30 rounded-lg px-3 py-2 bg-ivory"></label>
 <button id="scan" class="w-full bg-navy text-ivory rounded-xl py-3 font-bold">مسح رمز QR</button></div>
@@ -188,17 +191,18 @@ $$('.qr').forEach((e,i)=>e.innerHTML=qr('card'+i));
 $$('[data-tilt]').forEach(el=>{el.onclick=()=>el.classList.toggle('on');el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();el.classList.toggle('on')}};
 el.onmousemove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`};el.onmouseleave=()=>el.style.transform=''});
 
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const members=[
-{id:'MCM-P-0012',n:'عبدالرحمن عسيري',t:'p',s:'نشطة',exp:'2027/05',pts:0},
-{id:'MCM-P-0019',n:'شركة السراة للتجارة',t:'p',s:'نشطة',exp:'2027/03',pts:0},
-{id:'MCM-F-0458',n:'عائشة الأسمري',t:'f',s:'نشطة',exp:'2027/08',pts:340},
-{id:'MCM-F-0461',n:'ريان العسيري',t:'f',s:'نشطة',exp:'2026/12',pts:120},
-{id:'MCM-F-0502',n:'سعود آل مساعد',t:'f',s:'موقوفة',exp:'2026/09',pts:60}];
-members[0].pts=980;members[1].pts=1450;
+{id:'MCM-P-0012',n:'عبدالرحمن عسيري',t:'p',s:'نشطة',exp:'2027/05',pts:980,ph:'0500000001',sub:'شريك ذهبي مؤسس'},
+{id:'MCM-P-0019',n:'شركة شريكة (نموذج)',t:'p',s:'نشطة',exp:'2027/03',pts:1450,ph:'0500000002',sub:'شريك داعم'},
+{id:'MCM-P-0023',n:'راعٍ مقترح (نموذج)',t:'p',s:'نشطة',exp:'2027/06',pts:0,ph:'0500000003',sub:'راعٍ للفعاليات'},
+{id:'MCM-F-0458',n:'عائشة الأسمري',t:'f',s:'نشطة',exp:'2027/08',pts:340,ph:'0500000004',sub:''},
+{id:'MCM-F-0461',n:'عضو جمهور (نموذج 1)',t:'f',s:'نشطة',exp:'2026/12',pts:120,ph:'0500000005',sub:''},
+{id:'MCM-F-0502',n:'عضو جمهور (نموذج 2)',t:'f',s:'موقوفة',exp:'2026/09',pts:60,ph:'0500000006',sub:''}];
 let who='p',filt='الكل',nextId=600,seats=18,tier='شريك ذهبي مؤسس';
-const offers=[['مقهى رواق السراة','مقهى','خصم 15% على المشروبات والحلويات'],['مطعم مندي الوادي','مطاعم','خصم 10% على الوجبات العائلية'],['مطعم بحر القنفذة','مطاعم','طبق مجاني عند طلب وجبتين'],['نادي القمة الرياضي','مراكز رياضية','اشتراك شهري بنصف السعر لأول شهرين'],['مركز لياقة محايل','مراكز رياضية','خصم 20% على الاشتراك السنوي'],['فندق عسير بلازا','فنادق','خصم 25% على الإقامة وجناح الضيافة'],['نُزل الجبل','فنادق','ليلة مجانية عند حجز ثلاث ليالٍ']];
-const cats=['الكل','مقهى','مطاعم','مراكز رياضية','فنادق'];
-const logs={p:['رعاية مباراة الجولة الماضية — 5,000 ريال','حضور اللقاء السنوي للشركاء','استضافة 12 مشجعاً في المنصة'],f:['حضور مباراة ضد نادي بيشة','شراء قميص النادي الجديد','مشاركة في سحب الموسم']};
+const offers=[['مقهى شريك','مقهى','خصم على المشروبات والحلويات لحاملي البطاقة'],['مطعم شريك · وجبات عائلية','مطاعم','خصم على الوجبات العائلية'],['مطعم شريك · مأكولات بحرية','مطاعم','طبق مجاني عند طلب وجبتين'],['مركز رياضي شريك','مراكز رياضية','اشتراك شهري بنصف السعر لأول شهرين'],['مركز رياضي شريك · لياقة','مراكز رياضية','خصم على الاشتراك السنوي'],['فندق شريك','فنادق','خصم على الإقامة وجناح الضيافة'],['فندق شريك · نُزل','فنادق','ليلة مجانية عند حجز ثلاث ليالٍ'],['متجر شريك','متاجر','خصم على المشتريات لحاملي البطاقة']];
+const cats=['الكل','مقهى','مطاعم','مراكز رياضية','فنادق','متاجر'];
+const logs={p:['رعاية مباراة الجولة الماضية — 5,000 ريال','حضور اللقاء السنوي للشركاء','استضافة 12 مشجعاً في المنصة'],f:['حضور مباراة للفريق','شراء قميص النادي الجديد','مشاركة في سحب الموسم']};
 function renderMember(){const m=members.find(x=>x.id==(who=='p'?'MCM-P-0012':'MCM-F-0458'));
 $('#mcard').className='rounded-2xl p-5 aspect-[1.586] relative '+(who=='p'?'bg-gradient-to-br from-navy to-slate2 text-ivory':'bg-rose text-navy');
 $('#mcard').innerHTML=`<div class="flex justify-between items-start"><span class="flex items-center gap-2"><span class="lgb"><i class="logo"></i></span><b>نادي محايل</b></span><span class="text-sm opacity-80">${who=='p'?tier:'جمهور النادي'}</span></div><div class="absolute right-5 top-[92px]"><span class="fbadge">★ عضو مؤسس - الدفعة الأولى 2026</span></div><i class="logo wm ${who=='p'?'lt':''}"></i><div class="absolute bottom-5 right-5"><div class="text-lg font-bold">${m.n}</div><div class="text-sm tracking-widest opacity-80">${m.id}</div></div>`;
@@ -209,13 +213,20 @@ $$('#filters button').forEach(b=>b.onclick=()=>{filt=b.dataset.c;renderMember()}
 $('#offers').innerHTML=offers.filter(o=>filt=='الكل'||o[1]==filt).map(o=>`<div class="rounded-xl p-4 bg-ivory border border-rose"><span class="pill bg-slate2 text-ivory">${o[1]}</span><div class="font-bold mt-2">${o[0]}</div><div class="text-sm text-slate2 mt-1">${o[2]}</div></div>`).join('')}
 $$('[data-who]').forEach(b=>b.onclick=()=>{who=b.dataset.who;$$('[data-who]').forEach(x=>x.classList.toggle('act',x==b));renderMember()});
 
-function renderAdmin(){const a=members.filter(m=>m.s=='نشطة');
-const k=[['إجمالي الأعضاء',members.length],['الشركاء',members.filter(m=>m.t=='p').length],['الجمهور',members.filter(m=>m.t=='f').length],['الجهات التجارية',offers.length]];
+function renderAdmin(){const ps=members.filter(m=>m.t=='p'),fs=members.filter(m=>m.t=='f');
+const k=[['إجمالي الأعضاء',members.length],['الشركاء',ps.length],['الجمهور',fs.length],['الجهات التجارية',wp.length]];
 $('#kpi').innerHTML=k.map(x=>`<div class="bg-white border border-rose rounded-2xl p-4"><div class="text-sm text-slate2">${x[0]}</div><div class="text-3xl font-extrabold">${fmt(x[1])}</div></div>`).join('');
-$('#tb').innerHTML=members.map((m,i)=>`<tr class="border-t border-rose/60"><td class="py-2 font-medium">${m.n}</td><td>${m.id}</td><td>${m.t=='p'?'شريك':'مشجع'}</td><td><span class="pill ${m.s=='نشطة'?'bg-slate2 text-ivory':'bg-rose text-navy'}">${m.s}</span></td><td>${m.exp}</td><td class="space-x-reverse space-x-2"><button class="underline" data-r="${i}">تجديد</button><button class="underline" data-s="${i}">${m.s=='نشطة'?'إيقاف':'تفعيل'}</button></td></tr>`).join('');
-$$('[data-r]').forEach(b=>b.onclick=()=>{const m=members[b.dataset.r];m.exp='2027/12';m.s='نشطة';renderAdmin();renderCashierList()});
-$$('[data-s]').forEach(b=>b.onclick=()=>{const m=members[b.dataset.s];m.s=m.s=='نشطة'?'موقوفة':'نشطة';renderAdmin();renderCashierList()})}
-$('#addf').onsubmit=e=>{e.preventDefault();if(seats>0)seats--;renderSeats();const t=$('#nt').value;members.push({id:`MCM-${t.toUpperCase()}-0${nextId++}`,n:$('#nn').value.trim(),t,s:'نشطة',exp:'2027/12',pts:0});$('#nn').value='';renderAdmin();renderCashierList()};
+$('#cp').textContent=fmt(ps.length);$('#cf').textContent=fmt(fs.length);
+const st=m=>`<span class="pill ${m.s=='نشطة'?'bg-slate2 text-ivory':'bg-rose text-navy'}">${m.s}</span>`;
+const act=m=>`<button type="button" class="underline ml-2" data-r="${m.id}">تجديد</button><button type="button" class="underline" data-s="${m.id}">${m.s=='نشطة'?'إيقاف':'تفعيل'}</button>`;
+$('#tbp').innerHTML=ps.map(m=>`<tr class="border-t border-rose/60"><td class="py-2 font-medium">${esc(m.n)}<div class="text-xs text-slate2">${m.id}</div></td><td dir="ltr" class="text-right">${esc(m.ph)}</td><td>${esc(m.sub)}</td><td>${st(m)}</td><td class="whitespace-nowrap">${act(m)}</td></tr>`).join('');
+$('#tbf').innerHTML=fs.map(m=>`<tr class="border-t border-rose/60"><td class="py-2 font-medium">${esc(m.n)}</td><td dir="ltr" class="text-right">${esc(m.ph)}</td><td>${m.id}</td><td>${fmt(m.pts)}</td><td>${st(m)}</td><td class="whitespace-nowrap">${act(m)}</td></tr>`).join('');
+$$('[data-r]').forEach(b=>b.onclick=()=>{const m=members.find(x=>x.id==b.dataset.r);m.exp='2027/12';m.s='نشطة';renderAdmin();renderCashierList()});
+$$('[data-s]').forEach(b=>b.onclick=()=>{const m=members.find(x=>x.id==b.dataset.s);m.s=m.s=='نشطة'?'موقوفة':'نشطة';renderAdmin();renderCashierList()})}
+$$('.mt').forEach(b=>b.onclick=()=>{$$('.mt').forEach(x=>x.classList.toggle('act',x==b));$('#lp').classList.toggle('hidden',b.dataset.l!='p');$('#lf').classList.toggle('hidden',b.dataset.l!='f')});
+function addM(t,n,ph,sub){const id=(t=='p'?'MCM-P-':'MCM-F-')+String(nextId++).padStart(4,'0');members.push({id:id,n:n,t:t,s:'نشطة',exp:'2027/12',pts:0,ph:ph,sub:sub||''});if(seats>0)seats--;renderSeats();renderAdmin();renderCashierList()}
+$('#frm-p').onsubmit=e=>{e.preventDefault();addM('p',$('#pnm').value.trim(),$('#pph').value.trim(),$('#psub').value);e.target.reset()};
+$('#frm-f').onsubmit=e=>{e.preventDefault();addM('f',$('#fnm').value.trim(),$('#fph').value.trim());e.target.reset()};
 const cfg=[['pn','عدد الشركاء',10,300,10,60,''],['pf','رسوم الشريك السنوية',500,10000,250,2500,'ريال'],['fn','عدد الجمهور',100,5000,50,800,''],['ff','رسوم المشجع السنوية',50,500,10,150,'ريال'],['sn','جهات رعاية المزايا (15,000 ريال للجهة)',0,60,1,12,''],['gn','باقات الإهداء المجتمعي (3,000 ريال للباقة)',0,100,1,20,'']];
 $('#sliders').innerHTML=cfg.map(c=>`<label class="block text-sm">${c[1]}: <b id="v-${c[0]}"></b> ${c[6]}<input id="${c[0]}" type="range" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${c[5]}"></label>`).join('');
 const gv=id=>+$('#'+id).value;
@@ -230,11 +241,11 @@ function renderSeats(){$$('.seats-txt').forEach(e=>e.textContent=`متبقي ${s
 const tdesc={'شريك داعم':'اللقاء السنوي، شهادة رقمية، ودعوات مختارة للمناسبات.','شريك ذهبي مؤسس':'كل مزايا الداعم، مع شارة العضو المؤسس وأولوية الرعاية وإبراز الشعار على جدار الشركاء.'};
 function setTier(t){tier=t;$('#ptierLbl').textContent=t;$('#tdesc').textContent=tdesc[t];$$('.tchip').forEach(x=>x.classList.toggle('act',x.dataset.tier==t));renderMember()}
 $$('.tchip').forEach(b=>b.onclick=()=>setTier(b.dataset.tier));
-const wp=[['شركة السراة للتجارة','استثماري','رعاية قميص الفريق ودعم سحوبات الموسم.'],['مجموعة تهامة العقارية','استثماري','داعم رئيسي لفعالية «ليالي محايل».'],['مؤسسة الجبل للمقاولات','استثماري','تمويل تطوير مرافق الجمهور في الملعب.'],['مقهى رواق السراة','مزايا','خصم 15% للأعضاء ومشروب مجاني بعد كل مباراة.'],['مطعم مندي الوادي','مزايا','خصم 10% على الوجبات العائلية لحاملي البطاقة.'],['نادي القمة الرياضي','مزايا','اشتراك بنصف السعر لأول شهرين.'],['فندق عسير بلازا','مزايا','خصم 25% على الإقامة وجناح ضيافة للشركاء.'],['نُزل الجبل','مزايا','ليلة مجانية عند حجز ثلاث ليالٍ.'],['مركز لياقة محايل','مزايا','خصم 20% وحصص تدريب لأطفال الأعضاء.']];
+const wp=[['راعٍ رئيسي مقترح','استثماري','رعاية قميص الفريق ودعم سحوبات الموسم.','💼'],['شريك استثماري مقترح · فعاليات','استثماري','دعم رئيسي لفعاليات مثل «ليالي محايل».','🎪'],['شريك استثماري مقترح · مرافق','استثماري','تمويل تطوير مرافق الجمهور في الملعب.','🏗️'],['مقهى شريك','مزايا','خصم للأعضاء ومشروب مجاني بعد كل مباراة.','☕'],['مطعم شريك','مزايا','خصم على الوجبات العائلية لحاملي البطاقة.','🍽️'],['مركز رياضي شريك','مزايا','اشتراك بنصف السعر لأول شهرين.','🏋️'],['فندق شريك','مزايا','خصم على الإقامة وجناح ضيافة للشركاء.','🏨'],['متجر شريك','مزايا','خصم على المشتريات ومنتجات حصرية للأعضاء.','🛍️']];
 let wfl='الكل';
 function renderWall(){$('#wf').innerHTML=['الكل','استثماري','مزايا'].map(c=>`<button type="button" class="chip ${c==wfl?'act':''} rounded-full px-4 py-1 border border-slate2/30" data-w="${c}">${c=='الكل'?'الكل':'شريك '+c}</button>`).join('');
 $$('#wf button').forEach(b=>b.onclick=()=>{wfl=b.dataset.w;renderWall()});
-$('#wg').innerHTML=wp.filter(x=>wfl=='الكل'||x[1]==wfl).map(x=>`<div class="bg-white rounded-2xl p-4 border border-rose flex gap-3"><div class="w-12 h-12 shrink-0 rounded-full grid place-items-center font-extrabold text-xl ${x[1]=='استثماري'?'bg-navy text-ivory':'bg-rose text-navy'}">${x[0][0]}</div><div><div class="font-bold">${x[0]}</div><span class="pill ${x[1]=='استثماري'?'bg-navy text-ivory':'bg-rose text-navy'}">شريك ${x[1]}</span><p class="text-sm text-slate2 mt-2">${x[2]}</p></div></div>`).join('')}
+$('#wg').innerHTML=wp.filter(x=>wfl=='الكل'||x[1]==wfl).map(x=>`<div class="bg-white rounded-2xl p-4 border border-rose flex gap-3"><div class="w-12 h-12 shrink-0 rounded-full grid place-items-center font-extrabold text-xl ${x[1]=='استثماري'?'bg-navy text-ivory':'bg-rose text-navy'}">${x[3]}</div><div><div class="font-bold">${x[0]}</div><span class="pill ${x[1]=='استثماري'?'bg-navy text-ivory':'bg-rose text-navy'}">شريك ${x[1]}</span><p class="text-sm text-slate2 mt-2">${x[2]}</p></div></div>`).join('')}
 // gift modal
 const gm=$('#gm');let gmode='i',gn=10;
 function gcalc(){const t=gmode=='i'?150:gn*150*(gn==50?.8:.9);$('#gdet').textContent=gmode=='i'?'عضوية جمهور واحدة':`${gn} عضوية جمهور${gn==50?' (خصم 20%)':' (خصم 10%)'}`;$('#gtot').textContent='القيمة التقديرية: '+fmt(t)+' ريال';return t}
@@ -249,13 +260,13 @@ $('#gdone').innerHTML=gmode=='i'?`<div class="font-bold">تم إرسال اله�
 $('#gdone').classList.remove('hidden');$('#gok').classList.add('hidden');$('#gerr').textContent='';
 if(gmode=='c'){const sl=$('#gn');sl.value=Math.min(+sl.max,+sl.value+1);sim()}};
 
-function renderCashierList(){const v=$('#cm').value;$('#cm').innerHTML=members.map(m=>`<option value="${m.id}">${m.n} — ${m.t=='p'?'شريك':'مشجع'}</option>`).join('');if(v)$('#cm').value=v}
+function renderCashierList(){const v=$('#cm').value;$('#cm').innerHTML=members.map(m=>`<option value="${m.id}">${esc(m.n)} — ${m.t=='p'?'شريك':'مشجع'}</option>`).join('');if(v)$('#cm').value=v}
 $('#scan').onclick=()=>{const m=members.find(x=>x.id==$('#cm').value),bill=+$('#bill').value,out=$('#cres');
 if(!m||!(bill>0)){out.textContent='أدخل قيمة فاتورة صحيحة.';return}
 out.innerHTML='<div class="animate-pulse">جارٍ مسح الرمز…</div>';
 setTimeout(()=>{if(m.s!='نشطة'){out.innerHTML=`<div><div class="text-xl font-bold text-rose">العضوية موقوفة</div><div class="mt-2">لا يمكن تطبيق الخصم. يرجى مراجعة إدارة النادي.</div></div>`;return}
 const d=m.t=='p'?15:10,disc=bill*d/100,tot=bill-disc,pts=Math.floor(tot/10);m.pts+=pts;
-out.innerHTML=`<div class="w-full text-right"><div class="text-rose text-sm">تم التحقق من العضوية</div><div class="text-xl font-bold">${m.n}</div><div class="mt-4 space-y-1"><div>الفاتورة: ${fmt(bill)} ريال</div><div>الخصم (${d}%): ${fmt(disc)} ريال</div><div class="text-2xl font-extrabold mt-2">المستحق: ${fmt(tot)} ريال</div><div class="text-rose mt-2">أضيف ${fmt(pts)} نقطة · الرصيد ${fmt(m.pts)}</div></div></div>`;renderMember()},900)};
+out.innerHTML=`<div class="w-full text-right"><div class="text-rose text-sm">تم التحقق من العضوية</div><div class="text-xl font-bold">${esc(m.n)}</div><div class="mt-4 space-y-1"><div>الفاتورة: ${fmt(bill)} ريال</div><div>الخصم (${d}%): ${fmt(disc)} ريال</div><div class="text-2xl font-extrabold mt-2">المستحق: ${fmt(tot)} ريال</div><div class="text-rose mt-2">أضيف ${fmt(pts)} نقطة · الرصيد ${fmt(m.pts)}</div></div></div>`;renderMember()},900)};
 
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('act',x==b));['m','a','c'].forEach(k=>$('#t-'+k).classList.toggle('hidden',k!=b.dataset.t))});
 renderMember();renderAdmin();sim();renderCashierList();renderSeats();renderWall();setTier(tier);
