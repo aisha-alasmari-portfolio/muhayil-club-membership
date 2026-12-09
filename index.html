@@ -100,8 +100,7 @@ input[type=range]{accent-color:#3C3C5C;width:100%}
 <ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm" data-list="p"></ul>
 <div class="mt-5 rounded-2xl border border-rose p-4 bg-ivory"><h4 class="font-bold">مستويات الشراكة والرعاية</h4>
 <div class="flex gap-2 mt-3 overflow-x-auto no-sb"><button type="button" class="tchip chip rounded-lg px-4 py-1 border border-slate2/30" data-tier="شريك داعم">شريك داعم</button><button type="button" class="tchip chip act rounded-lg px-4 py-1 border border-slate2/30" data-tier="شريك ذهبي مؤسس">شريك ذهبي مؤسس</button></div>
-<p id="tdesc" class="text-sm mt-3 text-slate2"></p>
-<p class="text-sm mt-3"><b>رعاية السحوبات والفعاليات:</b> سحوبات الموسم · محايل تنبض · ليالي محايل</p></div>
+<p id="tdesc" class="text-sm mt-3 text-slate2"></p></div>
 </div>
 <div>
 <div class="flip tilt" data-tilt tabindex="0" role="button" aria-label="اقلب بطاقة المشجع">
@@ -241,7 +240,7 @@ function renderSeats(){$$('.seats-txt').forEach(e=>e.textContent=`متبقي ${s
 const tdesc={'شريك داعم':'اللقاء السنوي، شهادة رقمية، ودعوات مختارة للمناسبات.','شريك ذهبي مؤسس':'كل مزايا الداعم، مع شارة العضو المؤسس وأولوية الرعاية وإبراز الشعار على جدار الشركاء.'};
 function setTier(t){tier=t;$('#ptierLbl').textContent=t;$('#tdesc').textContent=tdesc[t];$$('.tchip').forEach(x=>x.classList.toggle('act',x.dataset.tier==t));renderMember()}
 $$('.tchip').forEach(b=>b.onclick=()=>setTier(b.dataset.tier));
-const wp=[['راعٍ رئيسي مقترح','استثماري','رعاية قميص الفريق ودعم سحوبات الموسم.','💼'],['شريك استثماري مقترح · فعاليات','استثماري','دعم رئيسي لفعاليات مثل «ليالي محايل».','🎪'],['شريك استثماري مقترح · مرافق','استثماري','تمويل تطوير مرافق الجمهور في الملعب.','🏗️'],['مقهى شريك','مزايا','خصم للأعضاء ومشروب مجاني بعد كل مباراة.','☕'],['مطعم شريك','مزايا','خصم على الوجبات العائلية لحاملي البطاقة.','🍽️'],['مركز رياضي شريك','مزايا','اشتراك بنصف السعر لأول شهرين.','🏋️'],['فندق شريك','مزايا','خصم على الإقامة وجناح ضيافة للشركاء.','🏨'],['متجر شريك','مزايا','خصم على المشتريات ومنتجات حصرية للأعضاء.','🛍️']];
+const wp=[['راعٍ رئيسي مقترح','استثماري','رعاية قميص الفريق ودعم مبادرات النادي.','💼'],['شريك استثماري مقترح · فعاليات','استثماري','دعم رئيسي لفعاليات النادي ومبادراته.','🎪'],['شريك استثماري مقترح · مرافق','استثماري','تمويل تطوير مرافق الجمهور في الملعب.','🏗️'],['مقهى شريك','مزايا','خصم للأعضاء ومشروب مجاني بعد كل مباراة.','☕'],['مطعم شريك','مزايا','خصم على الوجبات العائلية لحاملي البطاقة.','🍽️'],['مركز رياضي شريك','مزايا','اشتراك بنصف السعر لأول شهرين.','🏋️'],['فندق شريك','مزايا','خصم على الإقامة وجناح ضيافة للشركاء.','🏨'],['متجر شريك','مزايا','خصم على المشتريات ومنتجات حصرية للأعضاء.','🛍️']];
 let wfl='الكل';
 function renderWall(){$('#wf').innerHTML=['الكل','استثماري','مزايا'].map(c=>`<button type="button" class="chip ${c==wfl?'act':''} rounded-full px-4 py-1 border border-slate2/30" data-w="${c}">${c=='الكل'?'الكل':'شريك '+c}</button>`).join('');
 $$('#wf button').forEach(b=>b.onclick=()=>{wfl=b.dataset.w;renderWall()});
